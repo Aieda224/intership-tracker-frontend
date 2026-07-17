@@ -1,6 +1,8 @@
 import { useState, useEffect } from 'react';
 import axios from 'axios';
 
+const API_URL = 'https://internship-tracker-backend-bkwt.onrender.com';
+
 function App() {
   const [applications, setApplications] = useState([]);
   const [form, setForm] = useState({ company: '', role: '', appliedDate: '', status: 'Applied' });
@@ -8,7 +10,7 @@ function App() {
   const [filterStatus, setFilterStatus] = useState('All');
 
   const fetchApps = async () => {
-    const res = await axios.get('http://localhost:5000/applications');
+    const res = await axios.get(`${API_URL}/applications`);
     setApplications(res.data);
   };
 
@@ -16,18 +18,18 @@ function App() {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    await axios.post('http://localhost:5000/applications', form);
+    await axios.post(`${API_URL}/applications`, form);
     setForm({ company: '', role: '', appliedDate: '', status: 'Applied' });
     fetchApps();
   };
 
   const updateStatus = async (id, status) => {
-    await axios.put(`http://localhost:5000/applications/${id}`, { status });
+    await axios.put(`${API_URL}/applications/${id}`, { status });
     fetchApps();
   };
 
   const deleteApp = async (id) => {
-    await axios.delete(`http://localhost:5000/applications/${id}`);
+    await axios.delete(`${API_URL}/applications/${id}`);
     fetchApps();
   };
 
