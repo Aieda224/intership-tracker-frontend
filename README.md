@@ -3,6 +3,7 @@
 A full-stack web app to track internship/job applications — company, role, applied date, and status — instead of juggling a messy spreadsheet.
 
 **Live app:** https://internship-tracker-frontend-puce.vercel.app
+
 **Backend API:** https://internship-tracker-backend-bkwt.onrender.com
 
 ## Problem
